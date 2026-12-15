@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Afterglow Tour Tickets (DEMO)</title>
+<meta name="claude:search" content="A mobile-style concert ticket wallet demo. View an order of three VIP pit tickets, verify with a demo one-time code, then transfer tickets to a recipient or list them for sale. Looks like a native ticketing app with a black event card and royal-blue buttons. All data is fictional and simulated.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e5e7eb;--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;--blue:#0252CC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--app:#121212;--ink:#f3f4f6;--mut:#B3B3B3;--card:#1E1E1E;--line:#4b5563}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:14px system-ui,-apple-system,sans-serif;color:var(--ink)}
+#app{position:relative;max-width:430px;margin:0 auto;min-height:100vh;background:var(--app);overflow:hidden;box-shadow:0 0 30px #0003}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.hero{height:200px;background:linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1);position:relative}
+.pill{position:absolute;top:12px;background:#000a;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px}
+.info{background:#1E1E1E;color:#fff;padding:16px}.info h1{margin:6px 0 12px;font-size:21px;font-weight:900;line-height:1.15}
+.row{display:flex;justify-content:space-between}.info .row{padding-top:6px;font-size:13px;color:#B3B3B3;align-items:center}
+.cta{display:block;width:100%;background:var(--blue);color:#fff;font-weight:700;padding:13px;text-align:center}
+.tabs{display:flex}.tabs button{flex:1;padding:12px;color:var(--mut)}.tabs .on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink)}
+.pad{padding:16px}.tk{background:var(--card);padding:12px;margin-bottom:8px;border-radius:4px}.tk b{font-size:11px}
+.tk .row{margin-top:8px;font-weight:700}.st{font-size:11px;font-weight:400;color:var(--mut);text-transform:capitalize}
+.dock{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;border-radius:32px;box-shadow:0 4px 18px #0005;padding:8px 6px;display:flex;font-size:12px;z-index:5}
+.menu{position:absolute;right:16px;background:var(--app);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px #0003}.menu button{display:block;padding:10px 20px}
+.ov{position:absolute;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:10}
+.sheet{--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;background:#fff;color:#111;width:100%;min-height:55%;border-radius:16px 16px 0 0;padding:12px 20px 32px;display:flex;flex-direction:column}.sheet>*{flex-shrink:0}
+@keyframes u{from{transform:translateY(100%)}}@keyframes f{from{opacity:0}}
+.ttl{text-align:center;font-size:15px;font-weight:700;letter-spacing:.04em;margin:0 -20px 16px;padding:0 0 14px;border-bottom:1px solid #E5E7EB;text-transform:uppercase}.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opt{width:84px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;text-align:center;cursor:pointer;box-shadow:0 1px 3px #0001}.opt i{display:block;background:#0252CC;color:#fff;font:700 13px system-ui;font-style:normal;padding:8px 4px;text-transform:uppercase}
+.opt s{display:inline-block;width:24px;height:24px;border-radius:50%;border:1.5px solid #9CA3AF;margin:14px 0 16px;text-decoration:none;color:#fff;font-size:14px;line-height:21px}.opt.on{border-color:#0252CC}.opt.on s{background:#0252CC;border-color:#0252CC}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:60px;font-size:12px}.link{color:var(--blue);font-weight:700;text-transform:uppercase}.link:disabled{opacity:.3}
+.big{display:block;width:100%;border:1px solid var(--blue);color:var(--blue);padding:10px;margin-bottom:8px;text-align:center}
+input,textarea{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px;font:inherit;margin:4px 0 8px;border-radius:2px}
+label{font-size:12px;font-weight:700;display:block}.err{color:#dc2626;font-size:12px;margin:-4px 0 6px}
+.blk{background:#000;color:#fff;padding:12px 20px;font-weight:700;border-radius:2px}.blk:disabled{opacity:.5}
+.demo{background:#fef3c7;color:#78350f;font-size:11px;padding:7px 10px;border-radius:4px;margin:8px 0}
+.auth h2{margin:0 0 6px;font-size:16px}.bar{display:flex;justify-content:space-between;background:var(--blue);color:#fff;padding:14px 16px;font-weight:700}
+.band{background:#141D2E;height:150px;display:flex;align-items:center;justify-content:center}.band div{background:#fff;color:var(--blue);font:900 28px system-ui;padding:14px 26px;border-radius:12px}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:12px;padding:9px 16px;border-radius:6px;z-index:30}
+.promo{background:linear-gradient(90deg,#1e293b,#64748b);color:#fff;font-weight:900;text-align:center;padding:30px 10px;margin:14px 0}
+.wrap{margin:0 16px}.tag{position:relative;z-index:10;display:table;margin-top:-28px;background:#262626;color:#fff;font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:2px 2px 0 0;text-transform:uppercase}
+.info h1{text-transform:uppercase}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 24px;color:#1A1A1A}.dock button+button{border-left:1px solid #E0E0E0}
+.scrim2{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50}
+.asheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:86vh;background:#fff;color:#111;z-index:51;display:flex;flex-direction:column}
+@keyframes u2{from{transform:translate(-50%,100%)}}
+.spin{width:36px;height:36px;border:3px solid #e5e7eb;border-top-color:#0252CC;border-radius:50%;animation:r 1s linear infinite;margin:auto}@keyframes r{to{transform:rotate(360deg)}}
+.abody{flex:1;display:flex;flex-direction:column;padding:24px 16px 16px;overflow:auto}.abody h2{margin:0 0 8px;font-size:18px}
+.asheet input{color:#111;border:1px solid #999;border-radius:4px;height:48px;margin:6px 0 8px}
+.abtn{margin-top:auto;width:100%;height:48px;border-radius:4px;background:#0252CC;color:#fff;font-weight:700}.abtn:disabled{background:#C2D6FA;cursor:default}
+.abody>*{flex-shrink:0}
+#otp{text-align:center;letter-spacing:2px;font-weight:600}
+.grab{width:36px;height:4px;background:#222;border-radius:99px;margin:0 auto 14px}
+.fbar{margin:auto -20px -32px;background:#F3F4F6;padding:20px 20px 36px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.fl{color:#93B4E8;font-weight:700;text-transform:uppercase;font-size:15px}.fl:not(:disabled){color:#0252CC}.fl:disabled{cursor:default}
+.gb{display:grid;grid-template-columns:42% 1fr;padding:22px 16px;font-size:22px;font-weight:800}
+#app.anim .ov{animation:f .2s}#app.anim .sheet{animation:u .25s ease-out}#app.anim .asheet{animation:u2 .3s ease-out}
+.more{background:#121212;color:#fff;padding:20px 16px 110px}.more h3{margin:0 0 6px;font-size:13px;letter-spacing:.5px;font-weight:800}
+.orow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 0;border-bottom:1px solid #2C2C2E;font-size:16px;color:#fff;margin-bottom:22px}
+.map{position:relative;height:210px;border-radius:10px;overflow:hidden;border:1px solid #2C2C2E;background:#dbe4ea;display:flex;align-items:center;justify-content:center;color:#475569;font-size:13px;padding:0 20px;text-align:center}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mbadge{position:absolute;top:10px;left:10px;background:#fff;color:#0252CC;font-weight:600;font-size:13px;padding:8px 12px;border-radius:2px;text-decoration:none;z-index:2}
+.gd{display:block;margin:12px 0 28px;height:48px;line-height:48px;background:#242426;border:1px solid #2C2C2E;border-radius:6px;color:#fff;text-align:center;font-weight:700;text-decoration:none}
+.sm{font-size:22px;margin:0 0 8px;font-weight:800}.sp{margin:0 0 16px;color:#9ca3af;font-size:14px}
+.share{display:grid;grid-template-columns:58% 42%;height:185px;border:1px solid #2C2C2E;border-radius:4px;overflow:hidden}
+.sl{position:relative;background-color:#1e293b}.so{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,#000c)}
+.sd{font-size:9px;letter-spacing:.08em;font-weight:700;text-transform:uppercase}.st2{font-size:14px;font-weight:900;text-transform:uppercase;line-height:1.15;margin:3px 0}.sv{font-size:10px;color:#d1d5db}
+.sr{background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}.sr b{font-size:17px;font-weight:900;line-height:1.15}.sr i{display:block;width:28px;height:2px;background:#fff;margin-top:12px}
+.shb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;font-weight:800;font-size:16px;color:#fff}
+.tk2{background:#1C1C1E;border:1px solid #2C2C2E;border-radius:4px;margin-bottom:12px;color:#fff}.th{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800;font-size:15px;border-bottom:1px solid #2C2C2E}.th .st{font-size:11px;font-weight:600;color:#B3B3B3;text-transform:capitalize}.tg{display:grid;grid-template-columns:1fr 1fr 1fr;padding:16px}.tg i{display:block;font-style:normal;font-size:12px;letter-spacing:.12em;color:#8E8E93;font-weight:700;margin-bottom:6px}.tg b{font-size:22px;font-weight:800}
+.up{display:block;border:1px solid #0252CC;color:#0252CC;border-radius:4px;padding:11px;text-align:center;font-weight:700;cursor:pointer;background:#fff}
+.seg{display:flex;margin:6px 0 8px}.seg button{flex:1;border:1px solid #999;padding:11px 4px;font-weight:700;font-size:12px;color:#111;background:#fff}.seg .on{background:#0252CC;border-color:#0252CC;color:#fff}
+.asheet select{width:100%;height:48px;border:1px solid #999;border-radius:4px;background:#fff;color:#111;font:inherit;margin:6px 0 8px;padding:0 8px}
+</style></head><body><div id="app"></div><div id="toast" hidden></div>
+<script>
+const ic=(p,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const BAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 3h5v1.6H4.6V8H3zM16 3h5v5h-1.6V4.6H16zM21 16v5h-5v-1.6h3.4V16zM3 21v-5h1.6v3.4H8V21z"/><rect x="7.4" y="7" width="1.2" height="10"/><rect x="10.8" y="7" width="1.2" height="10"/><rect x="14.2" y="7" width="1.2" height="10"/><rect x="9.1" y="7" width="1.2" height="7.4"/><rect x="9.1" y="15.4" width="1.2" height="1.6"/><rect x="12.5" y="7" width="1.2" height="7.4"/><rect x="12.5" y="15.4" width="1.2" height="1.6"/><rect x="15.9" y="7" width="1.2" height="7.4"/><rect x="15.9" y="15.4" width="1.2" height="1.6"/></svg>',STK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M16.6 6.4l3.2.8-2.1 12-5.6-1"/><g transform="rotate(-10 11 12)"><rect x="4.5" y="4" width="11" height="15"/><rect x="7" y="7.6" width="5.5" height="3.2"/><path d="M7 14.2h5.5"/></g></svg>';
+const BUB='<svg width="150" height="110" viewBox="0 0 120 90"><path d="M14 6h92a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H44L22 84V68h-8a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="#fff"/><rect x="22" y="20" width="62" height="36" rx="4" fill="#1D3FB8"/><text x="30" y="38" fill="#fff" font-size="12" font-family="system-ui">* * *</text><rect x="84" y="30" width="20" height="26" rx="4" fill="#F5B521"/><path d="M88 30v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#F5B521" stroke-width="4"/></svg>';
+const EV={mode:"seat",label:"STANDARD TICKETS",section:"121",row:"U",seat:"5",qty:3,image:"",mask:"******654",codeMode:"fixed",code:"123456",title:"AFTERGLOW: THE WORLD TOUR",when:"Fri, Aug 14, 2026 • 7:00 PM",venue:"Harborview Amphitheater at Cedar Point",order:"DEMO-65-78654",pkg:"VIP PIT PACKAGE"};
+const S={step:"home",tab:"Tickets",menu:false,sel:[],authed:false,next:"select",code:"",err:"",busy:false,phone:false,f:{first:"",last:"",email:"",tel:"",note:""},errs:{},ref:"",price:"",tk:[1,2,3].map(n=>({id:n,l:"GA "+n,st:"available"}))};
+const $=s=>document.querySelector(s),app=$("#app");
+const say=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>t.hidden=true,2400)};
+const av=()=>S.tk.filter(t=>t.st=="available");
+function home(){return `<div class="hero"${EV.image?` style="background:url('${EV.image}') center/cover"`:""}><button class="pill" style="left:12px" data-a="back">←</button><button class="pill" style="right:12px" data-a="help">Help</button></div>
+<div class="wrap"><div class="tag">${EV.when}</div><div class="info"><h1>${EV.title}</h1><div class="row"><span>${EV.venue}</span><span style="display:flex;gap:8px;align-items:center;font-weight:700;color:#fff">${STK}x${S.tk.length}</span></div></div>
+<button class="cta" data-a="view" style="display:flex;gap:10px;justify-content:center;align-items:center">${BAR}View Tickets</button></div>
+<div class="tabs">${["Tickets","Extras"].map(t=>`<button class="${S.tab==t?"on":""}" data-a="tab" data-v="${t}">${t}</button>`).join("")}</div>
+${S.tab=="Tickets"?`<div class="pad"><div class="row" style="margin-bottom:12px"><div><b>Order #${EV.order}</b><div style="font-size:12px;color:var(--mut)">x${S.tk.length} Tickets</div></div><button data-a="menu" aria-label="Options">⋮</button></div>
+${S.menu?`<div class="menu" style="top:452px"><button data-a="start" data-v="select">Transfer</button><button data-a="start" data-v="sell">Sell</button></div>`:""}
+${S.tk.map((t,i)=>tkCard(t,i)).join("")}</div>${lower()}`
+:`<div class="pad"><div class="tk">VIP benefits: early entry, pit access and parking info (demo extras).</div>
+
+
+</div>${lower()}`}
+<div class="dock"><button data-a="upgrade">${ic('<path d="M12 19V5M5 12l7-7 7 7"/>','#1A1A1A')}Upgrade</button><button data-a="start" data-v="select">${ic('<path d="M7 17L17 7M8 7h9v9"/>','#0252CC')}Transfer</button><button data-a="start" data-v="sell">${ic('<path d="M21 12a9 9 0 0 0-15-6.7L3 8M3 3v5h5M3 12a9 9 0 0 0 15 6.7L21 16M21 21v-5h-5"/>','#555')}Sell</button></div>`}
+function opts(){return `<div class="row" style="font-size:15px;align-items:center;margin:0 0 10px"><b>${EV.mode=="ga"?"GA / General Admission":"Sec "+esc(EV.section)+", Row "+esc(EV.row)}</b><span style="display:flex;gap:6px;align-items:center;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#111"><path d="M4 7l9-3 7 2-1 12-9 2-6-3z"/></svg>${av().length} Tickets</span></div>
+${av().length?"":`<p style="text-align:center;color:var(--mut)">No eligible tickets.</p>`}
+<div class="opts">${av().map(t=>`<button class="opt ${S.sel.includes(t.id)?"on":""}" data-a="pick" data-v="${t.id}" aria-pressed="${S.sel.includes(t.id)}"><i>${t.l}</i><s>${S.sel.includes(t.id)?"✓":""}</s></button>`).join("")}</div>`}
+const foot=(c,a)=>`<div class="fbar"><span>${S.sel.length} Selected</span><button class="fl" data-a="${a}" ${S.sel.length?"":"disabled"}>${c} ›</button></div>`;
+function sheet(){const s=S.step,E=S.errs,F=S.f;if(s=="orderd")return orderD();
+if(s=="select")return `<p class="ttl">SELECT TICKETS TO TRANSFER</p>${opts()}${foot("Transfer to","to")}`;
+if(s=="to")return `<p class="ttl">TRANSFER TO</p><button class="big" data-a="contacts">Select From Contacts ☺</button><button class="big" data-a="form">Manually Enter Recipient ⊕</button>
+<div style="text-align:center;margin-top:28px"><div style="font-size:40px;color:var(--mut)">➤</div><b>Transfer Ticket Via Email or Text Message</b><p style="font-size:12px;color:var(--mut)">Select an email or mobile number for your recipient. (Simulated)</p></div><button class="link" data-a="select">‹ Back</button>`;
+if(s=="form")return `<h2 style="border-top:4px solid #000;padding-top:10px;margin:0 0 10px">RECIPIENT DETAILS</h2>
+<label>First Name<input data-k="first" value="${F.first}" placeholder="First Name"></label>${E.first?`<div class="err">${E.first}</div>`:""}
+<label>Last Name<input data-k="last" value="${F.last}" placeholder="Last Name"></label>${E.last?`<div class="err">${E.last}</div>`:""}
+${S.phone?`<label>Mobile Number<input data-k="tel" value="${F.tel}" placeholder="Enter Mobile Number" inputmode="tel"></label>`:`<label>Email<input data-k="email" value="${F.email}" placeholder="Enter Email Address" inputmode="email"></label>`}${E.c?`<div class="err">${E.c}</div>`:""}
+<button class="link" style="text-transform:none;text-decoration:underline;margin-bottom:8px" data-a="swap">${S.phone?"Use Email instead":"Use Mobile Number instead"}</button>
+<label>Note<textarea data-k="note" rows="3" placeholder="Add an optional note">${F.note}</textarea></label>
+<div class="foot" style="margin-top:12px"><button class="link" data-a="to">‹ Back</button><button class="blk" data-a="send" ${S.busy?"disabled":""}>${S.busy?"Sending…":"Transfer Tickets"}</button></div>`;
+if(s=="done")return `<div style="text-align:center"><div class="demo">DEMO · SIMULATED TRANSFER</div><h2>Transfer Requested</h2><p>${S.sel.length} ticket(s) to ${F.first} ${F.last}</p><p style="font-size:12px">Reference: <b>${S.ref}</b></p>
+<span style="background:#fef3c7;color:#78350f;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px">PENDING</span><button class="blk" style="width:100%;margin-top:28px" data-a="done">Done</button></div>`;
+if(s=="sell")return `<p class="ttl">SELECT TICKETS TO SELL</p>${opts()}<label style="margin-top:12px">Asking price per ticket ($)<input id="pr" data-k="price" inputmode="decimal" value="${S.price}"></label><div id="tot" style="font-size:12px">${tot()}</div>${foot("List","list")}`;
+if(s=="listed")return `<div style="text-align:center"><div class="demo">DEMO · SIMULATED LISTING</div><h2>Listing Saved</h2><p>${S.sel.length} ticket(s) at $${(+S.price).toFixed(2)} each. Not published to any real marketplace.</p><button class="blk" style="width:100%;margin-top:28px" data-a="done">Done</button></div>`;return ""}
+const tot=()=>S.sel.length&&+S.price>0?`Total: $${(S.sel.length*+S.price).toFixed(2)}`:"";
+function auth(){const hd=`<div class="bar"><button data-a="cancel">Cancel</button><span>Authentication</span><span style="width:44px"></span></div>`;
+const body=S.loading?`<div class="spin"></div>`:`<div class="band">${BUB}</div><div class="abody"><h2>Authenticate Your Account</h2><p style="font-size:14px;margin:0 0 10px">A one-time code has been sent to ${esc(EV.mask)}. Please enter your code below to continue.</p><label style="margin-top:14px">One-Time Code<input id="otp" data-k="code" inputmode="numeric" maxlength="6" value="${S.code}"></label>${S.err?`<div class="err" role="alert">${S.err}</div>`:""}<p style="font-size:12px;margin:2px 0">It may take a minute to receive your code.</p><button class="link" style="text-transform:none;text-decoration:underline;text-align:left" data-a="resend">Resend code</button><button id="cf" class="abtn" data-a="confirm" ${S.code.length==6&&!S.busy?"":"disabled"}>${S.busy?"Verifying…":"Confirm Code"}</button></div>`;
+return `<div class="scrim2"></div><div class="asheet">${hd}${body}</div>`}
+function authOld(){return `<div class="auth"><div class="bar"><button data-a="cancel">Cancel</button><span>Authentication</span><span style="width:44px"></span></div><div class="band"><div>***</div></div>
+<div style="padding:16px"><h2>Authenticate Your Account</h2><p style="font-size:12px;margin:0">A one-time code has been sent to ******654. Please enter it below to continue.</p>
+<div class="demo">DEMO OTP MODE: use <b>123456</b>. No real message is sent.</div>
+<label>One-Time Code<input id="otp" data-k="code" inputmode="numeric" maxlength="6" value="${S.code}" style="text-align:center;letter-spacing:6px"></label>
+${S.err?`<div class="err" role="alert">${S.err}</div>`:""}<button class="link" style="text-transform:none;text-decoration:underline" data-a="resend">Resend code</button>
+<button id="cf" class="cta" style="border-radius:6px;margin-top:150px" data-a="confirm" ${S.code.length==6&&!S.busy?"":"disabled"}>${S.busy?"Verifying…":"Confirm Code"}</button></div></div>`}
+function render(){app.className=S.anim?"anim":"";S.anim=0;app.innerHTML=home()+(S.step=="auth"?auth():S.step=="edit"?editorUI():"")+(["select","to","form","done","sell","listed","orderd"].includes(S.step)?`<div class="ov" data-a="scrim"><div class="sheet"><div class="grab"></div>${sheet()}</div></div>`:"")}
+const go=s=>{S.step=s;S.anim=1;render()};
+const A={
+ upgrade(){say("Upgrades aren’t available in this demo.")},back(){say("Back: this is the demo’s first screen.")},help(){say("Help: support is not connected in this demo.")},view(){say("Barcodes are not shown in this demo.")},
+ tab(v){S.tab=v;S.menu=false;render()},menu(){S.menu=!S.menu;render()},share(){navigator.share?navigator.share({title:EV.title,text:"I’m going!"}).catch(()=>{}):say("Sharing isn’t supported in this browser.")},
+ start(v){S.menu=false;S.sel=[];S.next=v;if(S.authed)return go(v);S.loading=true;go("auth");setTimeout(()=>{S.loading=false;if(S.step=="auth")render()},1500)},cancel(){go("home")},
+ resend(){say("Code resent (demo)"+(EV.codeMode=="fixed"?": "+EV.code:""))},
+ confirm(){S.busy=true;S.err="";render();setTimeout(()=>{S.busy=false;if(codeOk()){S.authed=true;S.code="";say("Verified");go(S.next)}else{S.err="That code is incorrect.";render()}},700)},
+ pick(v){v=+v;S.sel=S.sel.includes(v)?S.sel.filter(x=>x!=v):[...S.sel,v];render()},
+ to(){go("to")},select(){go("select")},form(){go("form")},swap(){S.phone=!S.phone;S.errs={};render()},
+ contacts(){if(navigator.contacts&&navigator.contacts.select){navigator.contacts.select(["name","email","tel"],{multiple:false}).then(c=>{if(c[0]){const n=(c[0].name&&c[0].name[0]||"").split(" ");S.f.first=n[0]||"";S.f.last=n.slice(1).join(" ");S.f.email=c[0].email&&c[0].email[0]||"";S.f.tel=c[0].tel&&c[0].tel[0]||""}go("form")}).catch(()=>go("form"))}else{say("Contact picker isn’t supported here. Enter details manually.");go("form")}},
+ send(){const F=S.f,e={};if(!F.first.trim())e.first="Required";if(!F.last.trim())e.last="Required";
+  if(S.phone){if(!/^\+?[0-9 ()-]{7,15}$/.test(F.tel))e.c="Enter a valid mobile number"}else if(!/^\S+@\S+\.\S+$/.test(F.email))e.c="Enter a valid email address";
+  S.errs=e;if(Object.keys(e).length)return render();S.busy=true;render();
+  setTimeout(()=>{S.busy=false;S.ref="TRF-"+Math.random().toString(36).slice(2,8).toUpperCase();S.tk.forEach(t=>{if(S.sel.includes(t.id))t.st="transfer_pending"});go("done")},800)},
+ list(){if(!(+S.price>0))return say("Enter an asking price first.");S.tk.forEach(t=>{if(S.sel.includes(t.id))t.st="listed"});go("listed")},
+ done(){S.sel=[];S.price="";S.f={first:"",last:"",email:"",tel:"",note:""};S.errs={};go("home")},
+ scrim(v,el,ev){if(ev.target===el&&["select","to","form","sell","orderd"].includes(S.step))go("home")}
+};
+app.addEventListener("click",ev=>{const el=ev.target.closest("[data-a]");if(!el||el.disabled)return;const f=A[el.dataset.a];f&&f(el.dataset.v,el,ev)});
+app.addEventListener("input",ev=>{const dk=ev.target.dataset.d;if(dk){S.d[dk]=ev.target.value;return}const k=ev.target.dataset.k;if(!k)return;let v=ev.target.value;
+ if(k=="code"){v=v.replace(/\D/g,"");ev.target.value=v;S.code=v;const b=$("#cf");if(b)b.disabled=v.length!=6}
+ else if(k=="price"){v=v.replace(/[^\d.]/g,"");ev.target.value=v;S.price=v;$("#tot").textContent=tot()}else S.f[k]=v});
+render();
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function rebuildTk(){S.tk=Array.from({length:EV.qty},(_,i)=>({id:i+1,l:EV.mode=="ga"?"GA "+(i+1):"Seat "+(isNaN(+EV.seat)?EV.seat:+EV.seat+i),st:"available"}))}
+function tkCard(t,i){const g=EV.mode=="ga";return `<div class="tk2"><div class="th"><span>${esc(EV.label)}</span>${t.st=="available"?"":`<span class="st">${t.st.replace("_"," ")}</span>`}</div>${g?`<div class="gb"><b>GA</b><b>General Admission</b></div>`:`<div class="tg"><div><i>SECTION</i><b>${g?"GA":esc(EV.section)}</b></div><div style="text-align:center"><i>ROW</i><b>${g?"-":esc(EV.row)}</b></div><div style="text-align:right"><i>SEAT</i><b>${g?"GA "+(i+1):(isNaN(+EV.seat)?esc(EV.seat):+EV.seat+i)}</b></div></div>`}</div>`}
+function codeOk(){return EV.codeMode=="any"||(EV.codeMode=="fixed"&&S.code==EV.code)}
+function codeHint(){return EV.codeMode=="any"?"DEMO OTP MODE: any 6-digit code works.":EV.codeMode=="reject"?"DEMO OTP MODE: every code is rejected (error test).":`DEMO OTP MODE: use <b>${esc(EV.code)}</b>. No real message is sent.`}
+function editorUI(){const d=S.d,g=d.mode=="ga";
+const f=(k,l,x)=>`<label>${l}<input data-d="${k}" value="${esc(d[k])}" ${x||""}></label>`;
+const h=t=>`<div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0252CC;margin:14px 0 4px">${t}</div>`;
+const o=(v,l)=>`<option value="${v}" ${d.codeMode==v?"selected":""}>${l}</option>`;
+return `<div class="scrim2"></div><div class="asheet" style="height:92vh"><div class="bar"><button data-a="ecancel">Cancel</button><span>Edit Details</span><span style="width:44px"></span></div><div class="abody">${h("EVENT &amp; ORDER")}<label>Hero image</label><div style="height:110px;border-radius:4px;background:${d.image?`url('${d.image}') center/cover`:"linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1)"}"></div><div style="display:flex;gap:8px;margin:8px 0"><label class="up" style="flex:1">Upload image<input id="img" type="file" accept="image/*" hidden></label>${d.image?`<button class="up" style="flex:1" data-a="dnoimg">Remove</button>`:""}</div>${f("title","Event title")}${f("when","Date &amp; time")}${f("venue","Venue / location (also drives the map)")}${f("order","Order number")}${f("qty","Ticket quantity",'type="number" min="1" max="10" inputmode="numeric"')}<label>Ticket type mode</label><div class="seg"><button data-a="dmode" data-v="seat" class="${g?"":"on"}">Assigned seating</button><button data-a="dmode" data-v="ga" class="${g?"on":""}">General admission</button></div>${f("label","Ticket tier label")}${g?"":f("section","Section")+f("row","Row")+f("seat","First seat")}${h("AUTHENTICATION")}${f("mask","Masked email / phone")}<label>Verification code behavior<select data-d="codeMode">${o("fixed","Accept one specific code")}${o("any","Accept any 6-digit code")}${o("reject","Reject every code (error test)")}</select></label>${d.codeMode=="fixed"?f("code","Verification code (6 digits)",'inputmode="numeric" maxlength="6"'):""}${S.derr?`<div class="err" role="alert">${S.derr}</div>`:""}<button class="abtn" style="margin-top:16px" data-a="esave">Save changes</button></div></div>`}
+Object.assign(A,{
+upgrade(){S.d={...EV};S.derr="";go("edit")},ecancel(){go("home")},dmode(v){S.d.mode=v;if(v=="ga"&&S.d.label=="STANDARD TICKETS")S.d.label="Artist presale";if(v=="seat"&&S.d.label=="Artist presale")S.d.label="STANDARD TICKETS";render()},dnoimg(){S.d.image="";render()},
+esave(){const d=S.d,q=parseInt(d.qty,10);let e="";
+if(!String(d.title).trim())e="Event title is required.";else if(!(q>=1&&q<=10))e="Ticket quantity must be 1–10.";else if(!String(d.mask).trim())e="Enter a masked email or phone.";else if(d.codeMode=="fixed"&&!/^\d{6}$/.test(d.code))e="Verification code must be 6 digits.";
+if(e){S.derr=e;return render()}
+Object.assign(EV,d,{qty:q});S.authed=false;S.code="";S.err="";S.sel=[];rebuildTk();say("Details saved");go("home")}});
+app.addEventListener("change",ev=>{const t=ev.target;
+if(t.dataset.d=="codeMode")return render();
+if(t.id!="img")return;const f=t.files[0];if(!f)return;if(!f.type.startsWith("image/"))return say("Please choose an image file.");
+const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.d.image=c.toDataURL("image/jpeg",.82);render()};im.onerror=()=>say("That file isn’t a readable image.");im.src=r.result};r.readAsDataURL(f)});
+function lower(){const q=encodeURIComponent(EV.venue),bg=EV.image?`url('${EV.image}') center/cover`:"linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1)";
+return `<div class="more"><h3>MORE OPTIONS</h3><button class="orow" data-a="odetails"><span>Order Details</span><span style="font-size:28px;font-weight:200;line-height:1">›</span></button>
+<div class="map"><span>📍 ${esc(EV.venue)}</span><iframe title="Map of ${esc(EV.venue)}" loading="lazy" src="https://maps.google.com/maps?q=${q}&output=embed"></iframe><a class="mbadge" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=${q}">Maps ↗</a></div>
+<a class="gd" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Get Directions ↗</a>
+<h2 class="sm">Post on Social Media</h2><p class="sp">Share this artist’s event with your friends and family.</p>
+<div class="share"><div class="sl" style="background:${bg}"><div class="so"><div class="sd">${esc(EV.when)}</div><div class="st2">${esc(EV.title)}</div><div class="sv">${esc(EV.venue)}</div></div></div><div class="sr"><b>YOU GOT<br>TICKETS!</b><i></i></div></div>
+<button class="shb" data-a="share">Share You’re Going <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div>`}
+function orderD(){const g=EV.mode=="ga";return `<p class="ttl">ORDER DETAILS</p><div style="font-size:14px;line-height:1.7"><b>Order #${esc(EV.order)}</b><br>${esc(EV.title)}<br>${esc(EV.when)}<br>${esc(EV.venue)}</div><div style="margin-top:14px;font-size:13px">${S.tk.map((t,i)=>`<div class="row" style="padding:9px 0;border-top:1px solid #E5E7EB"><span>${esc(EV.label)}</span><span><b>${g?"GA / General Admission":"Sec "+esc(EV.section)+" · Row "+esc(EV.row)+" · Seat "+(isNaN(+EV.seat)?esc(EV.seat):+EV.seat+i)}</b> <span style="color:#6b7280">${t.st.replace("_"," ")}</span></span></div>`).join("")}</div><button class="blk" style="width:100%;margin-top:22px" data-a="ecancel">Close</button>`}
+Object.assign(A,{odetails(){go("orderd")}});
+rebuildTk();render();
+</script></body></html>
