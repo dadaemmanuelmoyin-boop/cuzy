@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Afterglow Tour Tickets (DEMO)</title>
 <meta name="claude:search" content="A mobile-style concert ticket wallet demo. View an order of three VIP pit tickets, verify with a demo one-time code, then transfer tickets to a recipient or list them for sale. Looks like a native ticketing app with a black event card and royal-blue buttons. All data is fictional and simulated.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tickets"><meta name="theme-color" content="#0252CC">
 <style>
 :root{--bg:#e5e7eb;--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;--blue:#0252CC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#121212;--app:#121212;--ink:#f3f4f6;--mut:#B3B3B3;--card:#1E1E1E;--line:#4b5563}}
@@ -17,8 +18,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tk .row{margin-top:8px;font-weight:700}.st{font-size:11px;font-weight:400;color:var(--mut);text-transform:capitalize}
 .dock{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;border-radius:32px;box-shadow:0 4px 18px #0005;padding:8px 6px;display:flex;font-size:12px;z-index:5}
 .menu{position:absolute;right:16px;background:var(--app);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px #0003}.menu button{display:block;padding:10px 20px}
-.ov{position:absolute;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:10}
-.sheet{--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;background:#fff;color:#111;width:100%;min-height:55%;border-radius:16px 16px 0 0;padding:12px 20px 32px;display:flex;flex-direction:column}.sheet>*{flex-shrink:0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;background:#fff;color:#111;width:100%;height:58vh;max-height:540px;max-width:430px;overflow:auto;border-radius:16px 16px 0 0;padding:12px 20px 32px;display:flex;flex-direction:column}.sheet>*{flex-shrink:0}
 @keyframes u{from{transform:translateY(100%)}}@keyframes f{from{opacity:0}}
 .ttl{text-align:center;font-size:15px;font-weight:700;letter-spacing:.04em;margin:0 -20px 16px;padding:0 0 14px;border-bottom:1px solid #E5E7EB;text-transform:uppercase}.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .opt{width:84px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;text-align:center;cursor:pointer;box-shadow:0 1px 3px #0001}.opt i{display:block;background:#0252CC;color:#fff;font:700 13px system-ui;font-style:normal;padding:8px 4px;text-transform:uppercase}
@@ -29,22 +30,24 @@ input,textarea{width:100%;border:1px solid var(--line);background:transparent;co
 label{font-size:12px;font-weight:700;display:block}.err{color:#dc2626;font-size:12px;margin:-4px 0 6px}
 .blk{background:#000;color:#fff;padding:12px 20px;font-weight:700;border-radius:2px}.blk:disabled{opacity:.5}
 .demo{background:#fef3c7;color:#78350f;font-size:11px;padding:7px 10px;border-radius:4px;margin:8px 0}
-.auth h2{margin:0 0 6px;font-size:16px}.bar{display:flex;justify-content:space-between;background:var(--blue);color:#fff;padding:14px 16px;font-weight:700}
-.band{background:#141D2E;height:150px;display:flex;align-items:center;justify-content:center}.band div{background:#fff;color:var(--blue);font:900 28px system-ui;padding:14px 26px;border-radius:12px}
+.auth h2{margin:0 0 6px;font-size:16px}.bar{display:flex;justify-content:space-between;align-items:center;height:44px;background:var(--blue);color:#fff;padding:0 16px;font-weight:700}
+.band{background:#141D2E;height:96px;display:flex;align-items:center;justify-content:center}.band div{background:#fff;color:var(--blue);font:900 28px system-ui;padding:14px 26px;border-radius:12px}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:12px;padding:9px 16px;border-radius:6px;z-index:30}
 .promo{background:linear-gradient(90deg,#1e293b,#64748b);color:#fff;font-weight:900;text-align:center;padding:30px 10px;margin:14px 0}
 .wrap{margin:0 16px}.tag{position:relative;z-index:10;display:table;margin-top:-28px;background:#262626;color:#fff;font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:2px 2px 0 0;text-transform:uppercase}
 .info h1{text-transform:uppercase}
 .dock button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 24px;color:#1A1A1A}.dock button+button{border-left:1px solid #E0E0E0}
 .scrim2{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50}
-.asheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:86vh;background:#fff;color:#111;z-index:51;display:flex;flex-direction:column}
+.asheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:58vh;max-height:540px;background:#fff;color:#111;z-index:51;display:flex;flex-direction:column}
 @keyframes u2{from{transform:translate(-50%,100%)}}
 .spin{width:36px;height:36px;border:3px solid #e5e7eb;border-top-color:#0252CC;border-radius:50%;animation:r 1s linear infinite;margin:auto}@keyframes r{to{transform:rotate(360deg)}}
-.abody{flex:1;display:flex;flex-direction:column;padding:24px 16px 16px;overflow:auto}.abody h2{margin:0 0 8px;font-size:18px}
-.asheet input{color:#111;border:1px solid #999;border-radius:4px;height:48px;margin:6px 0 8px}
-.abtn{margin-top:auto;width:100%;height:48px;border-radius:4px;background:#0252CC;color:#fff;font-weight:700}.abtn:disabled{background:#C2D6FA;cursor:default}
+.abody{flex:1;display:flex;flex-direction:column;padding:12px 16px 12px;overflow:auto}.abody h2{margin:0 0 8px;font-size:18px}
+.asheet input{color:#111;border:1px solid #999;border-radius:4px;font-size:16px;height:42px;margin:4px 0 4px}
+.abtn{margin-top:auto;width:100%;height:44px;border-radius:4px;background:#0252CC;color:#fff;font-weight:700}.abtn:disabled{background:#C2D6FA;cursor:default}
 .abody>*{flex-shrink:0}
-#otp{text-align:center;letter-spacing:2px;font-weight:600}
+#otp{text-align:center;letter-spacing:2px;font-weight:600;font-size:16px}
+.sheet input,.sheet textarea{font-size:16px;padding:7px 9px;margin:3px 0 5px}
+body{touch-action:manipulation}
 .grab{width:36px;height:4px;background:#222;border-radius:99px;margin:0 auto 14px}
 .fbar{margin:auto -20px -32px;background:#F3F4F6;padding:20px 20px 36px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
 .fl{color:#93B4E8;font-weight:700;text-transform:uppercase;font-size:15px}.fl:not(:disabled){color:#0252CC}.fl:disabled{cursor:default}
@@ -69,8 +72,8 @@ label{font-size:12px;font-weight:700;display:block}.err{color:#dc2626;font-size:
 </style></head><body><div id="app"></div><div id="toast" hidden></div>
 <script>
 const ic=(p,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const BAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 3h5v1.6H4.6V8H3zM16 3h5v5h-1.6V4.6H16zM21 16v5h-5v-1.6h3.4V16zM3 21v-5h1.6v3.4H8V21z"/><rect x="7.4" y="7" width="1.2" height="10"/><rect x="10.8" y="7" width="1.2" height="10"/><rect x="14.2" y="7" width="1.2" height="10"/><rect x="9.1" y="7" width="1.2" height="7.4"/><rect x="9.1" y="15.4" width="1.2" height="1.6"/><rect x="12.5" y="7" width="1.2" height="7.4"/><rect x="12.5" y="15.4" width="1.2" height="1.6"/><rect x="15.9" y="7" width="1.2" height="7.4"/><rect x="15.9" y="15.4" width="1.2" height="1.6"/></svg>',STK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M16.6 6.4l3.2.8-2.1 12-5.6-1"/><g transform="rotate(-10 11 12)"><rect x="4.5" y="4" width="11" height="15"/><rect x="7" y="7.6" width="5.5" height="3.2"/><path d="M7 14.2h5.5"/></g></svg>';
-const BUB='<svg width="150" height="110" viewBox="0 0 120 90"><path d="M14 6h92a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H44L22 84V68h-8a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="#fff"/><rect x="22" y="20" width="62" height="36" rx="4" fill="#1D3FB8"/><text x="30" y="38" fill="#fff" font-size="12" font-family="system-ui">* * *</text><rect x="84" y="30" width="20" height="26" rx="4" fill="#F5B521"/><path d="M88 30v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#F5B521" stroke-width="4"/></svg>';
+const BAR='<svg width="26" height="18" viewBox="0 0 26 18" fill="#fff"><path d="M0 0h6v1.8H1.8V6H0zM20 0h6v6h-1.8V1.8H20zM26 12v6h-6v-1.8h4.2V12zM0 18v-6h1.8v4.2H6V18z"/><rect x="7.2" y="3" width="1.4" height="12"/><rect x="11.4" y="3" width="1.4" height="12"/><rect x="15.6" y="3" width="1.4" height="12"/><rect x="9.3" y="3" width="1.4" height="8.6"/><rect x="9.3" y="13" width="1.4" height="2"/><rect x="13.5" y="3" width="1.4" height="8.6"/><rect x="13.5" y="13" width="1.4" height="2"/><rect x="17.7" y="3" width="1.4" height="8.6"/><rect x="17.7" y="13" width="1.4" height="2"/></svg>';const BAR0='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 3h5v1.6H4.6V8H3zM16 3h5v5h-1.6V4.6H16zM21 16v5h-5v-1.6h3.4V16zM3 21v-5h1.6v3.4H8V21z"/><rect x="7.4" y="7" width="1.2" height="10"/><rect x="10.8" y="7" width="1.2" height="10"/><rect x="14.2" y="7" width="1.2" height="10"/><rect x="9.1" y="7" width="1.2" height="7.4"/><rect x="9.1" y="15.4" width="1.2" height="1.6"/><rect x="12.5" y="7" width="1.2" height="7.4"/><rect x="12.5" y="15.4" width="1.2" height="1.6"/><rect x="15.9" y="7" width="1.2" height="7.4"/><rect x="15.9" y="15.4" width="1.2" height="1.6"/></svg>',STK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M16.6 6.4l3.2.8-2.1 12-5.6-1"/><g transform="rotate(-10 11 12)"><rect x="4.5" y="4" width="11" height="15"/><rect x="7" y="7.6" width="5.5" height="3.2"/><path d="M7 14.2h5.5"/></g></svg>';
+const BUB='<svg width="75" height="56" viewBox="0 0 120 90"><path d="M14 6h92a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H44L22 84V68h-8a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="#fff"/><rect x="22" y="20" width="62" height="36" rx="4" fill="#1D3FB8"/><text x="30" y="38" fill="#fff" font-size="12" font-family="system-ui">* * *</text><rect x="84" y="30" width="20" height="26" rx="4" fill="#F5B521"/><path d="M88 30v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#F5B521" stroke-width="4"/></svg>';
 const EV={mode:"seat",label:"STANDARD TICKETS",section:"121",row:"U",seat:"5",qty:3,image:"",mask:"******654",codeMode:"fixed",code:"123456",title:"AFTERGLOW: THE WORLD TOUR",when:"Fri, Aug 14, 2026 • 7:00 PM",venue:"Harborview Amphitheater at Cedar Point",order:"DEMO-65-78654",pkg:"VIP PIT PACKAGE"};
 const S={step:"home",tab:"Tickets",menu:false,sel:[],authed:false,next:"select",code:"",err:"",busy:false,phone:false,f:{first:"",last:"",email:"",tel:"",note:""},errs:{},ref:"",price:"",tk:[1,2,3].map(n=>({id:n,l:"GA "+n,st:"available"}))};
 const $=s=>document.querySelector(s),app=$("#app");
@@ -101,7 +104,7 @@ if(s=="form")return `<h2 style="border-top:4px solid #000;padding-top:10px;margi
 <label>Last Name<input data-k="last" value="${F.last}" placeholder="Last Name"></label>${E.last?`<div class="err">${E.last}</div>`:""}
 ${S.phone?`<label>Mobile Number<input data-k="tel" value="${F.tel}" placeholder="Enter Mobile Number" inputmode="tel"></label>`:`<label>Email<input data-k="email" value="${F.email}" placeholder="Enter Email Address" inputmode="email"></label>`}${E.c?`<div class="err">${E.c}</div>`:""}
 <button class="link" style="text-transform:none;text-decoration:underline;margin-bottom:8px" data-a="swap">${S.phone?"Use Email instead":"Use Mobile Number instead"}</button>
-<label>Note<textarea data-k="note" rows="3" placeholder="Add an optional note">${F.note}</textarea></label>
+<label>Note<textarea data-k="note" rows="2" placeholder="Add an optional note">${F.note}</textarea></label>
 <div class="foot" style="margin-top:12px"><button class="link" data-a="to">‹ Back</button><button class="blk" data-a="send" ${S.busy?"disabled":""}>${S.busy?"Sending…":"Transfer Tickets"}</button></div>`;
 if(s=="done")return `<div style="text-align:center"><div class="demo">DEMO · SIMULATED TRANSFER</div><h2>Transfer Requested</h2><p>${S.sel.length} ticket(s) to ${F.first} ${F.last}</p><p style="font-size:12px">Reference: <b>${S.ref}</b></p>
 <span style="background:#fef3c7;color:#78350f;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px">PENDING</span><button class="blk" style="width:100%;margin-top:28px" data-a="done">Done</button></div>`;
@@ -117,7 +120,7 @@ function authOld(){return `<div class="auth"><div class="bar"><button data-a="ca
 <label>One-Time Code<input id="otp" data-k="code" inputmode="numeric" maxlength="6" value="${S.code}" style="text-align:center;letter-spacing:6px"></label>
 ${S.err?`<div class="err" role="alert">${S.err}</div>`:""}<button class="link" style="text-transform:none;text-decoration:underline" data-a="resend">Resend code</button>
 <button id="cf" class="cta" style="border-radius:6px;margin-top:150px" data-a="confirm" ${S.code.length==6&&!S.busy?"":"disabled"}>${S.busy?"Verifying…":"Confirm Code"}</button></div></div>`}
-function render(){app.className=S.anim?"anim":"";S.anim=0;app.innerHTML=home()+(S.step=="auth"?auth():S.step=="edit"?editorUI():"")+(["select","to","form","done","sell","listed","orderd"].includes(S.step)?`<div class="ov" data-a="scrim"><div class="sheet"><div class="grab"></div>${sheet()}</div></div>`:"")}
+function render(){document.body.style.overflow=document.documentElement.style.overflow=S.step=="home"?"":"hidden";app.className=S.anim?"anim":"";S.anim=0;app.innerHTML=home()+(S.step=="auth"?auth():S.step=="edit"?editorUI():"")+(["select","to","form","done","sell","listed","orderd"].includes(S.step)?`<div class="ov" data-a="scrim"><div class="sheet"><div class="grab"></div>${sheet()}</div></div>`:"")}
 const go=s=>{S.step=s;S.anim=1;render()};
 const A={
  upgrade(){say("Upgrades aren’t available in this demo.")},back(){say("Back: this is the demo’s first screen.")},help(){say("Help: support is not connected in this demo.")},view(){say("Barcodes are not shown in this demo.")},
@@ -170,5 +173,10 @@ return `<div class="more"><h3>MORE OPTIONS</h3><button class="orow" data-a="odet
 <button class="shb" data-a="share">Share You’re Going <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div>`}
 function orderD(){const g=EV.mode=="ga";return `<p class="ttl">ORDER DETAILS</p><div style="font-size:14px;line-height:1.7"><b>Order #${esc(EV.order)}</b><br>${esc(EV.title)}<br>${esc(EV.when)}<br>${esc(EV.venue)}</div><div style="margin-top:14px;font-size:13px">${S.tk.map((t,i)=>`<div class="row" style="padding:9px 0;border-top:1px solid #E5E7EB"><span>${esc(EV.label)}</span><span><b>${g?"GA / General Admission":"Sec "+esc(EV.section)+" · Row "+esc(EV.row)+" · Seat "+(isNaN(+EV.seat)?esc(EV.seat):+EV.seat+i)}</b> <span style="color:#6b7280">${t.st.replace("_"," ")}</span></span></div>`).join("")}</div><button class="blk" style="width:100%;margin-top:22px" data-a="ecancel">Close</button>`}
 Object.assign(A,{odetails(){go("orderd")}});
+function iconURL(n){const c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),u=n/100;x.fillStyle="#0252CC";x.fillRect(0,0,n,n);x.fillStyle="#fff";x.beginPath();(x.roundRect||x.rect).call(x,20*u,30*u,60*u,40*u,5*u);x.fill();x.fillStyle="#0252CC";[20,80].forEach(px=>{x.beginPath();x.arc(px*u,50*u,6*u,0,7);x.fill()});for(let i=0;i<5;i++)x.fillRect(62*u,34*u+i*7*u,2*u,4.5*u);return c.toDataURL("image/png")}
+try{const L=(rel,href,sz)=>{const l=document.createElement("link");l.rel=rel;l.href=href;if(sz)l.setAttribute("sizes",sz);document.head.appendChild(l);return l},i192=iconURL(192),i512=iconURL(512);
+L("icon",i192).type="image/png";L("apple-touch-icon",iconURL(180),"180x180");
+const m={name:"Afterglow Tickets (DEMO)",short_name:"Tickets",start_url:location.href.split("#")[0],display:"standalone",background_color:"#0252CC",theme_color:"#0252CC",icons:[{src:i192,sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:i512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+L("manifest",URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}))).id="app-manifest"}catch(e){}
 rebuildTk();render();
 </script></body></html>
