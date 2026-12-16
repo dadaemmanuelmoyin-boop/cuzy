@@ -3,13 +3,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tickets"><meta name="theme-color" content="#0252CC">
 <style>
-:root{--bg:#e5e7eb;--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;--blue:#0252CC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#e5e7eb;--app:#fff;--ink:#111;--mut:#6b7280;--card:#e5e7eb;--line:#9ca3af;--blue:#0252CC;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#121212;--app:#121212;--ink:#f3f4f6;--mut:#B3B3B3;--card:#1E1E1E;--line:#4b5563}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:14px system-ui,-apple-system,sans-serif;color:var(--ink)}
 #app{position:relative;max-width:430px;margin:0 auto;min-height:100vh;background:var(--app);overflow:hidden;box-shadow:0 0 30px #0003}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.hero{height:200px;background:linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1);position:relative}
-.pill{position:absolute;top:12px;background:#000a;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px}
+.hero{height:calc(220px + env(safe-area-inset-top,0px));background:linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1);position:relative}
+.pill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);background:#000a;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px}
 .info{background:#1E1E1E;color:#fff;padding:16px}.info h1{margin:6px 0 12px;font-size:21px;font-weight:900;line-height:1.15}
 .row{display:flex;justify-content:space-between}.info .row{padding-top:6px;font-size:13px;color:#B3B3B3;align-items:center}
 .cta{display:block;width:100%;background:var(--blue);color:#fff;font-weight:700;padding:13px;text-align:center}
@@ -48,6 +48,17 @@ label{font-size:12px;font-weight:700;display:block}.err{color:#dc2626;font-size:
 #otp{text-align:center;letter-spacing:2px;font-weight:600;font-size:16px}
 .sheet input,.sheet textarea{font-size:16px;padding:7px 9px;margin:3px 0 5px}
 body{touch-action:manipulation}
+.pill.bk{width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;font-size:0}
+.eh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}.et{display:flex;align-items:center;font-weight:600;font-size:15px}
+.flag{display:inline-flex;width:26px;height:26px;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);margin-left:8px}.eh2{justify-self:end;font-weight:600;font-size:15px}
+.tabs.ev button{font-size:12px;letter-spacing:.06em;font-weight:700}
+.alle{display:flex;justify-content:space-between;align-items:center;padding:18px 16px 12px;font-size:14px}
+.ecard{display:block;margin:0 16px;background:#1A1A1A;color:#fff;cursor:pointer}.eimg{height:210px}.ebody{padding:18px 20px 22px}
+.ed{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d1d5db}.etl{font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.15;margin:14px 0 18px}
+.erule{display:block;height:2px;background:#6b6455;margin-bottom:14px}.ev2{color:#B3B3B3;font-size:14px}.emp{text-align:center;color:var(--mut);padding:40px 0}
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:#0b0b0b;border-top:1px solid #2C2C2E;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#d1d5db}.bn .on{color:#4f8bff}
+.bdg{position:absolute;top:-4px;left:calc(50% + 6px);background:#e11d2e;color:#fff;border-radius:99px;font-size:10px;font-weight:700;min-width:16px;height:16px;line-height:16px}
 .grab{width:36px;height:4px;background:#222;border-radius:99px;margin:0 auto 14px}
 .fbar{margin:auto -20px -32px;background:#F3F4F6;padding:20px 20px 36px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
 .fl{color:#93B4E8;font-weight:700;text-transform:uppercase;font-size:15px}.fl:not(:disabled){color:#0252CC}.fl:disabled{cursor:default}
@@ -75,11 +86,11 @@ const ic=(p,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" str
 const BAR='<svg width="26" height="18" viewBox="0 0 26 18" fill="#fff"><path d="M0 0h6v1.8H1.8V6H0zM20 0h6v6h-1.8V1.8H20zM26 12v6h-6v-1.8h4.2V12zM0 18v-6h1.8v4.2H6V18z"/><rect x="7.2" y="3" width="1.4" height="12"/><rect x="11.4" y="3" width="1.4" height="12"/><rect x="15.6" y="3" width="1.4" height="12"/><rect x="9.3" y="3" width="1.4" height="8.6"/><rect x="9.3" y="13" width="1.4" height="2"/><rect x="13.5" y="3" width="1.4" height="8.6"/><rect x="13.5" y="13" width="1.4" height="2"/><rect x="17.7" y="3" width="1.4" height="8.6"/><rect x="17.7" y="13" width="1.4" height="2"/></svg>';const BAR0='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 3h5v1.6H4.6V8H3zM16 3h5v5h-1.6V4.6H16zM21 16v5h-5v-1.6h3.4V16zM3 21v-5h1.6v3.4H8V21z"/><rect x="7.4" y="7" width="1.2" height="10"/><rect x="10.8" y="7" width="1.2" height="10"/><rect x="14.2" y="7" width="1.2" height="10"/><rect x="9.1" y="7" width="1.2" height="7.4"/><rect x="9.1" y="15.4" width="1.2" height="1.6"/><rect x="12.5" y="7" width="1.2" height="7.4"/><rect x="12.5" y="15.4" width="1.2" height="1.6"/><rect x="15.9" y="7" width="1.2" height="7.4"/><rect x="15.9" y="15.4" width="1.2" height="1.6"/></svg>',STK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M16.6 6.4l3.2.8-2.1 12-5.6-1"/><g transform="rotate(-10 11 12)"><rect x="4.5" y="4" width="11" height="15"/><rect x="7" y="7.6" width="5.5" height="3.2"/><path d="M7 14.2h5.5"/></g></svg>';
 const BUB='<svg width="75" height="56" viewBox="0 0 120 90"><path d="M14 6h92a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H44L22 84V68h-8a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="#fff"/><rect x="22" y="20" width="62" height="36" rx="4" fill="#1D3FB8"/><text x="30" y="38" fill="#fff" font-size="12" font-family="system-ui">* * *</text><rect x="84" y="30" width="20" height="26" rx="4" fill="#F5B521"/><path d="M88 30v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#F5B521" stroke-width="4"/></svg>';
 const EV={gaTag:"GA",mode:"seat",label:"STANDARD TICKETS",section:"121",row:"U",seat:"5",qty:3,image:"",mask:"******654",codeMode:"fixed",code:"123456",title:"AFTERGLOW: THE WORLD TOUR",when:"Fri, Aug 14, 2026 • 7:00 PM",venue:"Harborview Amphitheater at Cedar Point",order:"DEMO-65-78654",pkg:"VIP PIT PACKAGE"};
-const S={step:"home",tab:"Tickets",menu:false,sel:[],authed:false,next:"select",code:"",err:"",busy:false,phone:false,f:{first:"",last:"",email:"",tel:"",note:""},errs:{},ref:"",price:"",tk:[1,2,3].map(n=>({id:n,l:"GA "+n,st:"available"}))};
+const S={view:"events",etab:"up",step:"home",tab:"Tickets",menu:false,sel:[],authed:false,next:"select",code:"",err:"",busy:false,phone:false,f:{first:"",last:"",email:"",tel:"",note:""},errs:{},ref:"",price:"",tk:[1,2,3].map(n=>({id:n,l:"GA "+n,st:"available"}))};
 const $=s=>document.querySelector(s),app=$("#app");
 const say=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>t.hidden=true,2400)};
 const av=()=>S.tk.filter(t=>t.st=="available");
-function home(){return `<div class="hero"${EV.image?` style="background:url('${EV.image}') center/cover"`:""}><button class="pill" style="left:12px" data-a="back">←</button><button class="pill" style="right:12px" data-a="help">Help</button></div>
+function home(){return `<div class="hero"${EV.image?` style="background:url('${EV.image}') center/cover"`:""}><button class="pill bk" style="left:16px" data-a="back" aria-label="Back">${ic('<path d="M19 12H5M12 19l-7-7 7-7"/>','#fff')}</button><button class="pill" style="right:16px" data-a="help">Help</button></div>
 <div class="wrap"><div class="tag">${EV.when}</div><div class="info"><h1>${EV.title}</h1><div class="row"><span>${EV.venue}</span><span style="display:flex;gap:8px;align-items:center;font-weight:700;color:#fff">${STK}x${S.tk.length}</span></div></div>
 <button class="cta" data-a="view" style="display:flex;gap:10px;justify-content:center;align-items:center">${BAR}View Tickets</button></div>
 <div class="tabs">${["Tickets","Extras"].map(t=>`<button class="${S.tab==t?"on":""}" data-a="tab" data-v="${t}">${t}</button>`).join("")}</div>
@@ -120,10 +131,10 @@ function authOld(){return `<div class="auth"><div class="bar"><button data-a="ca
 <label>One-Time Code<input id="otp" data-k="code" inputmode="numeric" maxlength="6" value="${S.code}" style="text-align:center;letter-spacing:6px"></label>
 ${S.err?`<div class="err" role="alert">${S.err}</div>`:""}<button class="link" style="text-transform:none;text-decoration:underline" data-a="resend">Resend code</button>
 <button id="cf" class="cta" style="border-radius:6px;margin-top:150px" data-a="confirm" ${S.code.length==6&&!S.busy?"":"disabled"}>${S.busy?"Verifying…":"Confirm Code"}</button></div></div>`}
-function render(){document.body.style.overflow=document.documentElement.style.overflow=S.step=="home"?"":"hidden";app.className=S.anim?"anim":"";S.anim=0;app.innerHTML=home()+(S.step=="auth"?auth():S.step=="edit"?editorUI():"")+(["select","to","form","done","sell","listed","orderd"].includes(S.step)?`<div class="ov" data-a="scrim"><div class="sheet"><div class="grab"></div>${sheet()}</div></div>`:"")}
+function render(){document.body.style.overflow=document.documentElement.style.overflow=S.step=="home"?"":"hidden";app.className=S.anim?"anim":"";S.anim=0;app.innerHTML=(S.view=="events"?events():home())+(S.step=="auth"?auth():S.step=="edit"?editorUI():"")+(["select","to","form","done","sell","listed","orderd"].includes(S.step)?`<div class="ov" data-a="scrim"><div class="sheet"><div class="grab"></div>${sheet()}</div></div>`:"")}
 const go=s=>{S.step=s;S.anim=1;render()};
 const A={
- upgrade(){say("Upgrades aren’t available in this demo.")},back(){say("Back: this is the demo’s first screen.")},help(){say("Help: support is not connected in this demo.")},view(){say("Barcodes are not shown in this demo.")},
+ upgrade(){say("Upgrades aren’t available in this demo.")},back(){S.view="events";S.tab="Tickets";S.menu=false;render();window.scrollTo(0,0)},help(){say("Help: support is not connected in this demo.")},view(){say("Barcodes are not shown in this demo.")},
  tab(v){S.tab=v;S.menu=false;render()},menu(){S.menu=!S.menu;render()},share(){navigator.share?navigator.share({title:EV.title,text:"I’m going!"}).catch(()=>{}):say("Sharing isn’t supported in this browser.")},
  start(v){S.menu=false;S.sel=[];S.next=v;if(S.authed)return go(v);S.loading=true;go("auth");setTimeout(()=>{S.loading=false;if(S.step=="auth")render()},1500)},cancel(){go("home")},
  resend(){say("Code resent (demo)"+(EV.codeMode=="fixed"?": "+EV.code:""))},
@@ -159,7 +170,7 @@ upgrade(){S.d={...EV};S.derr="";go("edit")},ecancel(){go("home")},dmode(v){S.d.m
 esave(){const d=S.d,q=parseInt(d.qty,10);let e="";
 if(!String(d.title).trim())e="Event title is required.";else if(!(q>=1&&q<=10))e="Ticket quantity must be 1–10.";else if(!String(d.mask).trim())e="Enter a masked email or phone.";else if(d.codeMode=="fixed"&&!/^\d{6}$/.test(d.code))e="Verification code must be 6 digits.";
 if(e){S.derr=e;return render()}
-Object.assign(EV,d,{qty:q});S.authed=false;S.code="";S.err="";S.sel=[];rebuildTk();say("Details saved");go("home")}});
+Object.assign(EV,d,{qty:q});save();S.authed=false;S.code="";S.err="";S.sel=[];rebuildTk();say("Details saved");go("home")}});
 app.addEventListener("change",ev=>{const t=ev.target;
 if(t.dataset.d=="codeMode")return render();
 if(t.id!="img")return;const f=t.files[0];if(!f)return;if(!f.type.startsWith("image/"))return say("Please choose an image file.");
@@ -179,5 +190,16 @@ try{const L=(rel,href,sz)=>{const l=document.createElement("link");l.rel=rel;l.h
 L("icon",i192).type="image/png";L("apple-touch-icon",iconURL(180),"180x180");
 const m={name:"Afterglow Tickets (DEMO)",short_name:"Tickets",start_url:location.href.split("#")[0],display:"standalone",background_color:"#0252CC",theme_color:"#0252CC",icons:[{src:i192,sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:i512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
 L("manifest",URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}))).id="app-manifest"}catch(e){}
+function save(){try{localStorage.setItem("tix.v1",JSON.stringify(EV))}catch(e){say("Couldn’t save on this device.")}}
+function events(){const bg=EV.image?`url('${EV.image}') center/cover`:"linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1)",up=S.etab=="up";
+const nb=(l,i,on,x)=>`<button class="${on?"on":""}" data-a="nav" data-v="${l}" style="position:relative">${i}${l}${x||""}</button>`;
+const flag=`<svg viewBox="9 0 24 24" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="46" height="24" fill="#fff"/>${[0,1,2,3,4,5,6].map(k=>`<rect y="${(k*3.692).toFixed(2)}" width="46" height="1.846" fill="#B22234"/>`).join("")}<rect width="18.4" height="12.92" fill="#3C3B6E"/>${[10,13,16].flatMap(x=>[2.5,6,9.5].map(y=>`<circle cx="${x}" cy="${y}" r=".7" fill="#fff"/>`)).join("")}</svg>`;
+return `<div class="eh"><span></span><div class="et">My Events<span class="flag">${flag}</span></div><button class="eh2" data-a="help">Help</button></div>
+<div class="tabs ev"><button class="${up?"on":""}" data-a="etab" data-v="up">UPCOMING(1)</button><button class="${up?"":"on"}" data-a="etab" data-v="past">PAST(0)</button></div>
+<div class="alle"><b>${up?"All Upcoming Events":"All Past Events"}</b>${ic('<rect x="3" y="5" width="14" height="14" rx="1"/><path d="M3 9h14M7 3v4M13 3v4M20 14v6M17 17h6"/>','currentColor')}</div>
+${up?`<div class="ecard" role="button" tabindex="0" data-a="open"><div class="eimg" style="background:${bg}"></div><div class="ebody"><div class="ed">${esc(EV.when)}</div><div class="etl">${esc(EV.title)}</div><i class="erule"></i><div class="ev2">${esc(EV.venue)}</div></div></div>`:`<p class="emp">No past events yet.</p>`}
+<div style="height:90px"></div><nav class="bn">${nb("Home",ic('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>','#d1d5db'))}${nb("Watchlist",ic('<path d="M6 3h12v18l-6-4-6 4z"/>','#d1d5db'))}${nb("My Tickets",ic('<path d="M5 4h12v16H5zM8 8h6M8 12h6"/>','#4f8bff'),1)}${nb("My Account",ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>','#d1d5db'),0,'<span class="bdg">1</span>')}</nav>`}
+Object.assign(A,{open(){S.view="detail";S.tab="Tickets";S.menu=false;render();window.scrollTo(0,0)},etab(v){S.etab=v;render()},nav(v){if(v!="My Tickets")say(v+" isn’t part of this demo.")}});
+try{const sv=JSON.parse(localStorage.getItem("tix.v1")||"null");if(sv&&typeof sv=="object"){Object.assign(EV,sv);EV.qty=Math.min(10,Math.max(1,parseInt(EV.qty)||3))}}catch(e){}
 rebuildTk();render();
 </script></body></html>
