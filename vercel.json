@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/icon?size=180"
+    },
+    {
+      "source": "/apple-touch-icon-precomposed.png",
+      "destination": "/api/icon?size=180"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/icon?size=512"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/icon?size=180"
+    }
+  ]
+}

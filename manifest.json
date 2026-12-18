@@ -1,5 +1,5 @@
 {
-  "name": "Afterglow Tour Tickets (DEMO)",
+  "name": "Afterglow Tickets (DEMO)",
   "short_name": "Tickets",
   "start_url": "/",
   "display": "standalone",
@@ -7,14 +7,15 @@
   "theme_color": "#0252CC",
   "icons": [
     {
-      "src": "/icon-512.png?v=20261215t",
-      "sizes": "512x512",
+      "src": "/apple-touch-icon.png?v=20261218t",
+      "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "/apple-touch-icon.png?v=20261215t",
-      "sizes": "180x180",
-      "type": "image/png"
+      "src": "/icon-512.png?v=20261218t",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
