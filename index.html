@@ -226,7 +226,7 @@ return `<div class="rv"><div class="rh"><button data-a="rback" aria-label="Back"
 <div class="rbar"><span>SEC</span><span>ROW</span><span>SEAT</span></div>
 <div class="rrow"><span>${g?esc(EV.gaTag||"GA"):esc(EV.section)}</span><span>${g?"General Admission":esc(EV.row)}</span><span>${seat}</span></div>
 <p class="rfee">${esc(EV.feeLabel||"Processing Fee")}: ${esc(EV.feeAmt||"$550")}</p>
-<div class="rbt"><button class="rc" data-a="rcancel">CANCEL</button><button class="rp" data-a="rpay" ${S.busy?"disabled":""}>${S.busy?"PROCESSING…":"PAY"}</button></div><p class="rn">Demo only: no payment is taken.</p></div>`}
+<div class="rbt"><button class="rc" data-a="rcancel">CANCEL</button><button class="rp" data-a="rpay" ${S.busy?"disabled":""}>${S.busy?"PROCESSING…":"PAY"}</button></div></div>`}
 Object.assign(A,{rback(){go("form")},rcancel(){S.sel=[];S.f={first:"",last:"",email:"",tel:"",note:""};S.errs={};S.busy=false;go("home")},
 rpay(){if(S.busy)return;S.busy=true;render();setTimeout(()=>{if(S.step!="review")return;S.busy=false;S.ref="TRF-"+Math.random().toString(36).slice(2,8).toUpperCase();S.tk.forEach(t=>{if(S.sel.includes(t.id))t.st="transfer_pending"});go("done")},900)}});
 function events(){const bg=EV.image?`url('${EV.image}') center/cover`:"linear-gradient(135deg,#334155,#64748b 60%,#cbd5e1)",up=S.etab=="up",now=Date.now(),L=EVS.map(e=>({e,t:parseWhen(e.when)})).sort((a,b)=>a.t==b.t?0:a.t<b.t?-1:1),U=L.filter(x=>x.t>=now),P=L.filter(x=>x.t<now),cur=up?U:P;
